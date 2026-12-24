@@ -10,6 +10,7 @@ targets:
       - path: App/Sources
       - path: App/Web
         type: folder
+      - path: Assets.xcassets
     info:
       path: App/Info.plist
       properties:
@@ -28,3 +29,4 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.georgetruong.baimathuat
         TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
