@@ -1,0 +1,39 @@
+
+# --- migration baseline (added 2026-11-19) ---
+# Dependencies and virtualenvs: rebuild on the new machine
+node_modules/
+.venv/
+.venv*/
+venv/
+venv*/
+__pycache__/
+*.pyc
+# Build outputs: regenerable
+build/
+dist/
+.gradle/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+*.apk
+*.aab
+*.exe
+*.AppImage
+.godot/
+.import/
+.winebuild/
+.java-wrapper/
+# Secrets and machine-local config: move by hand, never commit
+.env
+.env.*
+!.env.example
+local.properties
+*.keystore
+*.jks
+*.pem
+*.p12
+*.key
+# OS / editor noise
+.DS_Store
+.idea/
+*.log

@@ -1,0 +1,18 @@
+{
+  "name": "bai-ma-thuat",
+  "productName": "Bai Ma Thuat",
+  "version": "1.0.0",
+  "description": "Tro choi bai ma thuat - hologram creature card duel",
+  "main": "electron-main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:linux": "electron-packager . bai-ma-thuat --platform=linux --arch=x64 --out=dist --overwrite --ignore=\"^/node_modules$\" --ignore=\"^/dist$\" --ignore=\"^/\\.git$\" --ignore=\"^/\\.winebuild$\" --icon=build/icon.png",
+    "build:win": "./build-win.sh",
+    "build:all": "npm run build:linux && npm run build:win"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-packager": "^17.1.2"
+  }
+}

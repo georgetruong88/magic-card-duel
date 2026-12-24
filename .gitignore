@@ -37,3 +37,6 @@ local.properties
 .DS_Store
 .idea/
 *.log
+
+# files >95MB (GitHub limit)
+/dist-win/BaiMaThuat/bai-ma-thuat.exe
