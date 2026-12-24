@@ -1,0 +1,56 @@
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - style.css
+      - "*.js"
+      - assets/**
+      - ios/**
+      - .github/workflows/ios-ipa.yml
+
+jobs:
+  build-ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Stage web content into app bundle
+        run: |
+          mkdir -p ios/App/Web
+          cp index.html style.css cards.js engine.js ai.js audio.js main.js intro.js ios/App/Web/
+          cp -R assets ios/App/Web/assets
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build (unsigned)
+        working-directory: ios
+        run: |
+          xcodebuild -project BaiMaThuat.xcodeproj \
+            -scheme BaiMaThuat \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+
+      - name: Package IPA
+        working-directory: ios
+        run: |
+          mkdir -p Payload
+          cp -R DerivedData/Build/Products/Release-iphoneos/BaiMaThuat.app Payload/
+          zip -qry BaiMaThuat-unsigned.ipa Payload
+          ls -la BaiMaThuat-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BaiMaThuat-ipa
+          path: ios/BaiMaThuat-unsigned.ipa

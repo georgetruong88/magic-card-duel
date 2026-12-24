@@ -40,3 +40,10 @@ local.properties
 
 # files >95MB (GitHub limit)
 /dist-win/BaiMaThuat/bai-ma-thuat.exe
+
+# iOS CI generated
+ios/App/Web/
+ios/*.xcodeproj/
+ios/DerivedData/
+ios/Payload/
+ios/*.ipa
